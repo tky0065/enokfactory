@@ -1,6 +1,7 @@
 ---
 name: enok-status
-description: Fait le point sur l'avancement d'un dépôt EnokFactory : epics, frontière d'issues prêtes (sans bloqueur ouvert), issues en cours, bloquées et par quoi, livrées récemment, travail interrompu à reprendre. À utiliser quand l'utilisateur demande où en est le projet, ce qui reste, quoi faire ensuite, ou l'état des issues.
+description: >-
+  Fait le point sur l'avancement d'un dépôt EnokFactory : epics, frontière d'issues prêtes (sans bloqueur ouvert), issues en cours, bloquées et par quoi, livrées récemment, travail interrompu à reprendre. À utiliser quand l'utilisateur demande où en est le projet, ce qui reste, quoi faire ensuite, ou l'état des issues.
 ---
 
 # ENOK-STATUS — Où en est le dépôt ?

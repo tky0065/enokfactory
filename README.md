@@ -28,6 +28,14 @@ Choisir **une** méthode par agent : plugin (se met à jour seul) **ou** fichier
 
 ### 1. EnokFactory
 
+Pour installer les sept skills avec la CLI de [skills.sh](https://www.skills.sh/tky0065/enokfactory/enok) (Node.js 22.20 ou supérieur) :
+
+```bash
+npx skills@latest add tky0065/enokfactory --skill '*'
+```
+
+La CLI propose de choisir les agents et la portée de l’installation.
+
 <details open>
 <summary><strong>Claude Code</strong></summary>
 

@@ -1,6 +1,7 @@
 ---
 name: gii
-description: Implémente une issue GitHub de bout en bout (brainstorming, spec, plan, code, design avec impeccable si frontend, revue par un autre modèle, vérification, commit/push, clôture) avec `gh` et les skills Superpowers. À utiliser dès que l'utilisateur tape /gii, demande d'implémenter, traiter ou résoudre une issue GitHub (numéro, URL ou « #42 »), ou de choisir et faire la prochaine issue prête/prioritaire. Ne s'applique pas à la simple création, au listing ou à la documentation d'issues.
+description: >-
+  Implémente une issue GitHub de bout en bout (brainstorming, spec, plan, code, design avec impeccable si frontend, revue par un autre modèle, vérification, commit/push, clôture) avec `gh` et les skills Superpowers. À utiliser dès que l'utilisateur tape /gii, demande d'implémenter, traiter ou résoudre une issue GitHub (numéro, URL ou « #42 »), ou de choisir et faire la prochaine issue prête/prioritaire. Ne s'applique pas à la simple création, au listing ou à la documentation d'issues.
 ---
 
 # GII — Implémenter une issue GitHub

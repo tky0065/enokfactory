@@ -1,0 +1,13 @@
+{
+  "name": "enokfactory",
+  "version": "0.1.1",
+  "description": "Sept skills pour passer d’une idée aux issues livrées avec un agent de code.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tky0065/enokfactory.git"
+  },
+  "homepage": "https://github.com/tky0065/enokfactory#readme",
+  "keywords": ["agent-skills", "skills", "workflow"],
+  "files": ["skills/"]
+}

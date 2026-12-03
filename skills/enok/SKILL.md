@@ -1,6 +1,7 @@
 ---
 name: enok
-description: Orchestrateur EnokFactory : de l'idée aux issues livrées. Détecte où en est le dépôt et enchaîne grilling, tickets, implémentation et bilan. Usage : /enok [idée | #epic | status].
+description: >-
+  Orchestrateur EnokFactory : de l'idée aux issues livrées. Détecte où en est le dépôt et enchaîne grilling, tickets, implémentation et bilan. Usage : /enok [idée | #epic | status].
 disable-model-invocation: true
 argument-hint: "[idée | #epic | status | continue]"
 ---
