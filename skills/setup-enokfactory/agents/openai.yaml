@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup EnokFactory"
+  short_description: "Configurer le dépôt pour EnokFactory"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Enok Status"
+  short_description: "État des epics, frontière et blocages"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Enok"
+  short_description: "Orchestrer idée → issues → implémentation"
+policy:
+  allow_implicit_invocation: false

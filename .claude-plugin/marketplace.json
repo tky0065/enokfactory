@@ -1,0 +1,14 @@
+{
+  "name": "enokfactory",
+  "owner": { "name": "tky0065", "url": "https://github.com/tky0065" },
+  "description": "EnokFactory, installable comme plugin Claude Code, Codex et Copilot.",
+  "plugins": [
+    {
+      "name": "enokfactory",
+      "source": "./",
+      "description": "Pipeline agentique : grilling → tickets → implémentation parallèle (gii) → design (impeccable) → bilan.",
+      "category": "engineering",
+      "keywords": ["workflow", "orchestration", "issues", "skills"]
+    }
+  ]
+}

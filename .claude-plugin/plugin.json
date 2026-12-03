@@ -1,0 +1,19 @@
+{
+  "name": "enokfactory",
+  "version": "0.1.0",
+  "description": "EnokFactory : pipeline agentique de l'idée aux issues livrées. Grilling + docs du domaine, tickets en tranches verticales, implémentation parallèle par worktree (gii), design avec impeccable, revue par un autre modèle.",
+  "author": { "name": "tky0065", "url": "https://github.com/tky0065" },
+  "homepage": "https://github.com/tky0065/enokfactory",
+  "repository": "https://github.com/tky0065/enokfactory",
+  "license": "MIT",
+  "keywords": ["workflow", "skills", "issues", "orchestration", "grilling", "tdd", "design"],
+  "skills": [
+    "./skills/setup-enokfactory",
+    "./skills/enok",
+    "./skills/enok-grill",
+    "./skills/enok-tickets",
+    "./skills/enok-status",
+    "./skills/gii",
+    "./skills/gii-frontier"
+  ]
+}

@@ -1,0 +1,37 @@
+# EnokFactory — configuration du dépôt
+
+Lu par `enok`, `enok-grill`, `enok-tickets`, `gii`, `gii-frontier` et `enok-status`. Modifiable à la main.
+
+## Autonomie
+
+**autonomy: {{AUTONOMY}}**
+
+- `manual` : chaque étape s'arrête et propose la suivante sans la lancer.
+- `checkpoints` (défaut) : le grilling reste interactif ; un seul point de validation après la proposition des tickets (avant publication) et un avant le lancement de l'implémentation. Ensuite tout s'enchaîne jusqu'à un blocage.
+- `autopilot` : après le grilling, publication des tickets et implémentation de la frontière sans s'arrêter, sauf blocage, conflit, contrôle échoué ou décision hors périmètre.
+
+Les validations de spécification et de plan exigées par `superpowers:brainstorming` / `writing-plans` restent soumises au même niveau : en `autopilot`, une spec issue d'un ticket `ready-for-agent` publié après grilling compte comme approuvée.
+
+## Frontend
+
+**frontend: {{FRONTEND}}**
+
+{{FRONTEND_NOTE}}
+
+Quand `frontend: yes`, `gii` appelle le skill `impeccable` pour toute issue étiquetée `frontend` ou qui touche des fichiers d'interface.
+
+## Parallélisme
+
+**parallelism: {{PARALLELISM}}** (nombre maximal d'issues traitées en même temps par `gii-frontier`)
+
+## Intégration
+
+**integration: {{INTEGRATION}}**
+
+- `branch` : chaque issue est livrée sur sa branche poussée, sans PR ni fusion.
+- `pr` : chaque issue ouvre une PR ; l'issue reste ouverte tant que la PR n'est pas fusionnée par un humain.
+- `merge-main` : après revue par un autre modèle et contrôles verts, `gii` peut fusionner dans la branche principale (sans force-push).
+
+## Labels
+
+Priorités : `P0` (critique) → `P3` (faible). Domaines : `area:<nom>` ({{AREAS}}). Type d'interface : `frontend`. Rôles de triage : voir `docs/agents/triage-labels.md`.
