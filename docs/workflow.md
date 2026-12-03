@@ -16,7 +16,7 @@
 |---|---|
 | `enok-grill` | `GLOSSARY.md`, `docs/adr/NNNN-*.md`, `docs/specs/AAAA-MM-JJ-*.md` |
 | `enok-tickets` | issue `[Epic]` + sous-issues, dépendances natives, labels `ready-for-agent` `P*` `area:*` `frontend` |
-| `gii` | branche/worktree, commits `refs owner/repo#n`, PR si `integration: pr`, commentaire de preuve `<!-- gii:… -->`, issue fermée |
+| `gii` | branche/worktree, commits `refs owner/repo#n`, PR si `integration: pr`, commentaire de preuve `<!-- gii:… -->`, issue fermée, worktree et branches nettoyés |
 | `impeccable` (via `gii`) | `PRODUCT.md`, `DESIGN.md`, UI auditée et polie |
 | `enok-status` | rapport (lecture seule) |
 

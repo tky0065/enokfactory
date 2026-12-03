@@ -39,7 +39,7 @@ Prendre jusqu'à `N` issues de la frontière, en privilégiant des **domaines di
 Pour chaque issue retenue :
 - Assigner l'issue (`gh issue edit <n> --add-assignee @me`) pour éviter le double travail.
 - Créer un **worktree dédié** sur une branche propre.
-- Dispatcher **un** agent (outil Agent) dont le prompt dit : travailler uniquement dans ce worktree, appeler l'outil Skill avec "gii" pour l'issue `<n>`, appliquer `docs/agents/enokfactory.md`, ne pas fusionner dans la base (l'intégration est faite ici, en série), et rendre le reçu de livraison (branche, SHA, tests, modèle de revue, état de l'issue).
+- Dispatcher **un** agent (outil Agent) dont le prompt dit : travailler uniquement dans ce worktree, appeler l'outil Skill avec "gii" pour l'issue `<n>`, appliquer `docs/agents/enokfactory.md`, ne pas fusionner dans la base (l'intégration est faite ici, en série), **ne pas supprimer le worktree ni la branche** (le nettoyage est fait ici après intégration), et rendre le reçu de livraison (branche, SHA, tests, modèle de revue, état de l'issue).
 
 Un seul implémenteur par worktree ; **jamais** deux agents sur le même index git.
 
@@ -49,6 +49,15 @@ Même si l'implémentation est parallèle, **sérialiser l'intégration** : int�
 
 À chaque intégration réussie : **recalculer la frontière** (étape 2) et dispatcher la/les issue(s) nouvellement débloquée(s), jusqu'à épuisement du lot. En cas de conflit d'intégration : rebaser/reprendre la branche concernée avant de poursuivre ; ne jamais forcer une fusion non résolue.
 
-## 6. Clôture et rapport
+## 6. Clôture, nettoyage et rapport
 
-Chaque `gii` clôt son issue après ses propres contrôles. Terminer par : issues livrées + branches, issues restantes et pourquoi (bloqueurs), conflits rencontrés, et la prochaine frontière. Ne jamais annoncer une livraison ou une clôture non confirmée.
+Après **chaque** intégration réussie (pas en fin de lot seulement), pour l'issue intégrée :
+
+1. **Issue** : relire son état. Si l'intégration requise est satisfaite et qu'elle est encore ouverte, publier le commentaire de preuve s'il manque, la fermer (`gh issue close <n> --reason completed`) puis vérifier `CLOSED`/`COMPLETED`. PR encore ouverte : garder l'issue ouverte et ne pas nettoyer.
+2. **Worktree** : depuis le dépôt principal, `git worktree remove <chemin>` (sans `--force` ; un worktree sale est signalé, pas forcé), puis `git worktree prune`.
+3. **Branche locale** : `git branch -d <branche>` (jamais `-D`).
+4. **Branche distante** : `git push <remote> --delete <branche>` seulement si le SHA livré est atteignable depuis la base distante (ou PR `MERGED`) ; en `integration: branch`, conserver la branche distante, c'est la livraison.
+
+Ne toucher qu'aux worktrees et branches créés pour les issues du lot. En fin de lot, `git worktree list` ne doit plus montrer de worktree d'issue livrée.
+
+Terminer par : issues livrées et fermées (état vérifié), worktrees et branches supprimés ou conservés (et pourquoi), issues restantes et pourquoi (bloqueurs), conflits rencontrés, et la prochaine frontière. Ne jamais annoncer une livraison, une clôture ou un nettoyage non confirmé.

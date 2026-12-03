@@ -49,3 +49,31 @@ gh issue view "$ISSUE_NUMBER" --repo "$ISSUE_REPOSITORY" \
 Poster le commentaire seulement s’il manque ; fermer seulement après succès du push vérifié et des exigences d’intégration applicables. Si la clôture a déjà eu lieu, vérifier sa raison et ne pas republier mécaniquement le même commentaire. Une réponse réseau incertaine exige une lecture de l’état, pas une répétition aveugle.
 
 Après clôture, vérifier `CLOSED` / `COMPLETED` et rapporter ce qui a effectivement été fait. Ne pas créer automatiquement un commit de suivi après cette vérification : il déplacerait le SHA final au-delà de la livraison prouvée. L’état d’issue fait foi sur GitHub ; le suivi versionné décrit l’état au moment de la livraison. Si une politique du dépôt impose une mise à jour supplémentaire, la traiter comme un changement distinct avec ses propres vérifications et son push confirmé, sans la confondre avec le SHA déjà revu. Si la clôture échoue, conserver le travail poussé et annoncer « livré, clôture en attente ». Une issue fermée par un tiers n’a pas été fermée par l’agent : vérifier la raison et annoncer cette distinction.
+
+## Nettoyage final (worktree, branches, issue)
+
+Dernière étape, **après** confirmation de la livraison (SHA distant = SHA final, issue `CLOSED`/`COMPLETED` ou PR fusionnée selon `integration`) et sauvegarde du reçu durable hors du worktree. Si la livraison n'est pas confirmée, ne rien nettoyer : le travail doit rester récupérable.
+
+Exception : si l'appelant (par exemple `gii-frontier`) a indiqué qu'il se charge de l'intégration et du nettoyage, ne pas supprimer le worktree ni la branche ; rendre leurs chemin et nom dans le reçu.
+
+1. **Issue** : relire l'état. Si l'intégration requise est satisfaite (branche poussée en `branch`, PR fusionnée en `pr`, fusion dans la base en `merge-main`) et que l'issue est encore ouverte, la fermer comme ci-dessus (`--reason completed`) puis vérifier. Une PR encore ouverte : laisser l'issue ouverte et ne pas nettoyer la branche.
+2. **Worktree** : revenir d'abord dans le dépôt principal (ne jamais supprimer le worktree courant depuis l'intérieur). Vérifier qu'il est propre, puis :
+
+```bash
+git -C "$MAIN_REPO" worktree remove "$ISSUE_WORKTREE"
+git -C "$MAIN_REPO" worktree prune
+```
+
+   Sans `--force` : un worktree avec des changements non commités ou non suivis bloque la suppression ; l'annoncer au lieu de forcer. Ne supprimer que le worktree créé pour cette issue.
+3. **Branche locale** : `git branch -d "$ISSUE_BRANCH"` (jamais `-D`). `-d` refuse une branche ni fusionnée ni poussée sur son upstream : dans ce cas, s'arrêter et le signaler.
+4. **Branche distante** : la supprimer **seulement si son contenu est intégré dans la base** (PR `MERGED` vérifiée par `gh pr view --json state,mergedAt`, ou commit final atteignable depuis la base distante après `git fetch`). En mode `branch`, la branche distante **est** la livraison : la conserver.
+
+```bash
+git merge-base --is-ancestor "$FINAL_SHA" "$ISSUE_REMOTE/$BASE_BRANCH" \
+  && git push "$ISSUE_REMOTE" --delete "$ISSUE_BRANCH"
+```
+
+   Si GitHub l'a déjà supprimée (suppression automatique après fusion), `git fetch --prune` suffit.
+5. Ne jamais supprimer la branche de base, une branche ou un worktree n'appartenant pas à cette issue, ni le dépôt principal.
+
+Rapporter ce qui a été nettoyé, ce qui a été conservé et pourquoi (branche de livraison en mode `branch`, PR en attente, worktree sale).

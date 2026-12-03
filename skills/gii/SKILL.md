@@ -6,7 +6,7 @@ description: >-
 
 # GII — Implémenter une issue GitHub
 
-Traiter **une issue sélectionnée**, avec `gh` et les skills Superpowers disponibles : brainstorming → spécification approuvée → plan → implémentation (+ design `impeccable` si frontend) → revue indépendante par un autre modèle → vérification → commit/push → clôture.
+Traiter **une issue sélectionnée**, avec `gh` et les skills Superpowers disponibles : brainstorming → spécification approuvée → plan → implémentation (+ design `impeccable` si frontend) → revue indépendante par un autre modèle → vérification → commit/push → clôture → nettoyage (worktree, branches).
 
 ## Cadre et autorisation
 
@@ -85,4 +85,8 @@ Corriger les constats critiques/importants puis relancer les vérifications des 
 
 La fin de branche des Superpowers sert le choix de livraison **déjà autorisé** : ne pas reposer un menu pour ce même commit/push/clôture. Si le dépôt exige une PR ou intégration avant clôture, suivre ce processus et garder l'issue ouverte jusqu'à satisfaction de cette condition.
 
-Terminer avec : résultat, tests réellement exécutés, passes `impeccable` (si frontend), modèle de revue, remarques restantes, commit/branche distante, lien de l'issue et état de clôture vérifié. En cas de blocage, nommer l'étape exacte et garder le travail récupérable ; ne jamais annoncer une livraison ou une clôture non confirmée.
+## 7. Nettoyage
+
+Une fois la livraison et la clôture vérifiées, appliquer la section « Nettoyage final » de [references/delivery.md](references/delivery.md) : issue fermée si l'intégration requise est satisfaite, worktree de l'issue supprimé, branche locale supprimée, branche distante supprimée seulement si elle est fusionnée dans la base. Rien n'est nettoyé tant que la livraison n'est pas confirmée.
+
+Terminer avec : résultat, tests réellement exécutés, passes `impeccable` (si frontend), modèle de revue, remarques restantes, commit/branche distante, lien de l'issue et état de clôture vérifié, et ce qui a été nettoyé ou conservé (worktree, branches). En cas de blocage, nommer l'étape exacte et garder le travail récupérable ; ne jamais annoncer une livraison ou une clôture non confirmée.
