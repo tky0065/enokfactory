@@ -58,7 +58,7 @@ Si non : recueillir les correspondances avec les labels existants pour ne pas cr
 
 **D. Autonomie.** `checkpoints` (recommandé), `manual`, `autopilot`. Une ligne d'explication par option, reprise de `templates/enokfactory.md`.
 
-**E. Intégration.** `branch` (recommandé pour un dépôt solo sans CI), `pr` (recommandé si une CI ou une protection de branche existe), `merge-main`. Et le parallélisme de `gii-frontier` (défaut **3**).
+**E. Intégration.** `branch` (recommandé pour un dépôt solo sans CI : fusion dans la branche principale puis suppression de la branche d'issue), `pr` (recommandé si une CI ou une protection de branche existe). Et le parallélisme de `gii-frontier` (défaut **3**).
 
 **F. Docs du domaine.** Par défaut single-context (`GLOSSARY.md` + `docs/adr/` à la racine), écrit sans demander. Proposer multi-context (`GLOSSARY-MAP.md`) seulement en présence de signaux monorepo. Si un `CONTEXT.md` / `CONTEXT-MAP.md` hérité existe, proposer `git mv` vers `GLOSSARY.md` / `GLOSSARY-MAP.md`.
 
@@ -90,7 +90,7 @@ Pipeline EnokFactory : `/enok` (orchestrateur) → grilling + docs du domaine �
 Autonomie `[niveau]`, intégration `[mode]`, frontend `[yes/no]`. See `docs/agents/enokfactory.md`.
 ```
 
-Si l'intégration est `merge-main`, ajouter sous `### EnokFactory` la phrase d'autorisation que `gii` lit : « `gii` peut fusionner dans la branche principale après revue par un autre modèle et contrôles verts, sans force-push. »
+Si l'intégration est `branch`, ajouter sous `### EnokFactory` la phrase d'autorisation que `gii` lit : « `gii` peut fusionner dans la branche principale après revue par un autre modèle et contrôles verts, sans force-push, puis supprimer la branche de l'issue. »
 
 **Fichiers de `docs/agents/`**, à partir des modèles de ce skill (dossier `templates/`) :
 

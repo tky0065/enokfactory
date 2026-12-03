@@ -56,7 +56,7 @@ Après **chaque** intégration réussie (pas en fin de lot seulement), pour l'is
 1. **Issue** : relire son état. Si l'intégration requise est satisfaite et qu'elle est encore ouverte, publier le commentaire de preuve s'il manque, la fermer (`gh issue close <n> --reason completed`) puis vérifier `CLOSED`/`COMPLETED`. PR encore ouverte : garder l'issue ouverte et ne pas nettoyer.
 2. **Worktree** : depuis le dépôt principal, `git worktree remove <chemin>` (sans `--force` ; un worktree sale est signalé, pas forcé), puis `git worktree prune`.
 3. **Branche locale** : `git branch -d <branche>` (jamais `-D`).
-4. **Branche distante** : `git push <remote> --delete <branche>` seulement si le SHA livré est atteignable depuis la base distante (ou PR `MERGED`) ; en `integration: branch`, conserver la branche distante, c'est la livraison.
+4. **Branche distante** : `git push <remote> --delete <branche>` dès que le SHA livré est atteignable depuis la branche principale distante (fusion `branch`/`merge-main` faite ici, ou PR `MERGED`). Seule la branche principale doit rester. Sans configuration (aucune fusion autorisée), conserver la branche distante : c'est la livraison.
 
 Ne toucher qu'aux worktrees et branches créés pour les issues du lot. En fin de lot, `git worktree list` ne doit plus montrer de worktree d'issue livrée.
 

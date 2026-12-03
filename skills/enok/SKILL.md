@@ -14,7 +14,7 @@ Un seul point d'entrée pour tout le cycle : **idée → grilling + docs du doma
 
 Lire `docs/agents/enokfactory.md`, `docs/agents/issue-tracker.md` et `docs/agents/triage-labels.md`.
 
-- S'ils manquent : dire à l'utilisateur de lancer `/setup-enokfactory`, et s'arrêter. Exception : si seuls `issue-tracker.md` / `domain.md` existent (setup Matt Pocock), continuer avec `autonomy: checkpoints`, `integration: branch`, `parallelism: 3`, frontend détecté à la volée, et suggérer `/setup-enokfactory` dans le bilan.
+- S'ils manquent : dire à l'utilisateur de lancer `/setup-enokfactory`, et s'arrêter. Exception : si seuls `issue-tracker.md` / `domain.md` existent (setup Matt Pocock), continuer avec `autonomy: checkpoints`, `integration: branch` **sans fusion** (branches poussées et conservées, faute de configuration), `parallelism: 3`, frontend détecté à la volée, et suggérer `/setup-enokfactory` dans le bilan.
 - Retenir `autonomy`, `frontend`, `parallelism`, `integration`.
 
 Instructions du dépôt (`CLAUDE.md` / `AGENTS.md`) : elles priment sur ce skill.
@@ -53,7 +53,7 @@ Ensuite, selon `autonomy` :
 - **Une seule issue** dans la frontière (ou issue unique demandée) : appeler l'outil Skill avec "gii", avec le numéro.
 - **Plusieurs issues** : appeler l'outil Skill avec "gii-frontier", avec l'epic (ou le lot) et `parallelism`.
 
-L'invocation explicite de `/enok` vaut, pour chaque issue traitée, l'autorisation du workflow `gii` complet (commit, push, clôture après contrôles), dans les limites de `integration` et des instructions du dépôt. Elle n'autorise ni force-push, ni fusion dans la branche principale si `integration` n'est pas `merge-main`, ni travail hors des issues du lot.
+L'invocation explicite de `/enok` vaut, pour chaque issue traitée, l'autorisation du workflow `gii` complet (commit, push, clôture après contrôles), dans les limites de `integration` et des instructions du dépôt. Elle n'autorise ni force-push, ni fusion dans la branche principale si `integration` n'est pas `branch` (ou l'ancien `merge-main`), ni travail hors des issues du lot.
 
 `gii` gère lui-même la partie design avec `impeccable` pour les issues `frontend`.
 

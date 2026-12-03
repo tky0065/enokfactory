@@ -123,7 +123,7 @@ Il demande (réponse recommandée en premier, une question à la fois) :
 - **labels** : triage (`ready-for-agent`…), priorités `P0`–`P3`, `frontend`, `area:*` détectés ;
 - **frontend** : détecté automatiquement ; propose `impeccable init` (PRODUCT.md, DESIGN.md) ;
 - **autonomie** : `manual`, `checkpoints` (défaut) ou `autopilot` ;
-- **intégration** : `branch`, `pr` ou `merge-main` ; parallélisme (défaut 3).
+- **intégration** : `branch` (fusion dans la branche principale puis suppression de la branche d'issue) ou `pr` ; parallélisme (défaut 3).
 
 Il écrit `docs/agents/{issue-tracker,triage-labels,domain,enokfactory}.md` et une section `## Agent skills` dans `CLAUDE.md` / `AGENTS.md`. Ces fichiers sont compatibles avec les skills de Matt Pocock (`to-spec`, `triage`, `wayfinder`…).
 
@@ -154,7 +154,7 @@ Il écrit `docs/agents/{issue-tracker,triage-labels,domain,enokfactory}.md` et u
 | `checkpoints` | interactif | validation du découpage | une confirmation, puis enchaînement jusqu'au premier blocage |
 | `autopilot` | interactif | publiés directement | tout l'epic, arrêt seulement sur blocage |
 
-Le grilling reste toujours interactif : c'est là que tu décides. Dans tous les modes, rien n'est force-pushé et la branche principale n'est fusionnée que si `integration: merge-main` **et** `CLAUDE.md` l'autorisent.
+Le grilling reste toujours interactif : c'est là que tu décides. Dans tous les modes, rien n'est force-pushé et la branche principale n'est fusionnée qu'en `integration: branch` (après revue et contrôles verts) ; les worktrees et branches d'issue sont ensuite supprimés, seule la branche principale reste.
 
 ## Contribuer
 

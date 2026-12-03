@@ -9,7 +9,7 @@
 - Revue par modèle distinct vérifiable ; aucun constat critique/important non résolu. Corrections post-revue documentées et testées.
 - Vérifications actuelles sur l’arbre final : suite pertinente complète, build, typage/lint et tests d’intégration exigés par le dépôt ; `git diff --check`. Un contrôle obligatoire ignoré, indisponible ou échoué bloque la livraison.
 - Consulter à nouveau l’issue : traiter un changement substantiel de périmètre ou de critères intervenu pendant le développement.
-- Confirmer dépôt distant, base et branche de livraison. Respecter protections et règles de PR ; ne pas pousser sur la branche principale ni fusionner sans autorisation pour cette cible. Une autorisation d'intégration peut venir des instructions du dépôt (`AGENTS.md`/`CLAUDE.md`) : l'appliquer alors avec ses conditions (revue et contrôles réussis, pas de force-push, CI requise confirmée), sans l'étendre au-delà.
+- Confirmer dépôt distant, base et branche de livraison. Respecter protections et règles de PR ; ne pas pousser sur la branche principale ni fusionner sans autorisation pour cette cible. Une autorisation d'intégration vient de `integration: branch` (ou `merge-main`) dans `docs/agents/enokfactory.md`, ou des instructions du dépôt (`AGENTS.md`/`CLAUDE.md`) : l'appliquer alors avec ses conditions (revue et contrôles réussis, pas de force-push, CI requise confirmée), sans l'étendre au-delà.
 
 Si l’utilisateur n’a demandé que le résultat local et pas la livraison, préparer ce résultat puis demander l’autorisation précise manquante. Si le workflow complet était déjà demandé, avancer sans nouvelle confirmation de ces mêmes actions.
 
@@ -29,6 +29,8 @@ git ls-remote --exit-code "$ISSUE_REMOTE" "refs/heads/$ISSUE_BRANCH"
 ```
 
 Comparer le SHA distant au SHA final local. Un code retour de push sans cette confirmation ne suffit pas lorsque le résultat réseau est incertain. Si le push est refusé ou son résultat inconnu, rechercher l’état distant avant toute reprise ; ne pas forcer ni fermer l’issue pour « finir ».
+
+**Fusion en mode `branch`** (ou `merge-main`), après le push vérifié de la branche d'issue : depuis le dépôt principal, mettre à jour la branche principale (`git fetch`, `git pull --ff-only`), fusionner la branche d'issue (`git merge --no-ff "$ISSUE_BRANCH"`, ou `--ff-only` si le dépôt préfère un historique linéaire), relancer les vérifications sur le résultat si la base a avancé, puis `git push "$ISSUE_REMOTE" "$BASE_BRANCH"` sans force-push et vérifier que le SHA distant de la base contient le SHA final. En cas de conflit, de contrôle rouge ou de push refusé (protection, CI) : ne pas forcer, garder la branche d'issue, laisser l'issue ouverte et annoncer le blocage. Si un appelant (`gii-frontier`) a indiqué qu'il fait l'intégration, ne pas fusionner ici.
 
 Si une PR/intégration est requise, préparer ou créer la PR seulement dans le périmètre autorisé, attendre les contrôles requis et l’intégration requise. Ne pas contourner une protection de branche ; si cela attend une action extérieure, fournir le lien et conserver l’issue ouverte.
 
@@ -56,7 +58,7 @@ Dernière étape, **après** confirmation de la livraison (SHA distant = SHA fin
 
 Exception : si l'appelant (par exemple `gii-frontier`) a indiqué qu'il se charge de l'intégration et du nettoyage, ne pas supprimer le worktree ni la branche ; rendre leurs chemin et nom dans le reçu.
 
-1. **Issue** : relire l'état. Si l'intégration requise est satisfaite (branche poussée en `branch`, PR fusionnée en `pr`, fusion dans la base en `merge-main`) et que l'issue est encore ouverte, la fermer comme ci-dessus (`--reason completed`) puis vérifier. Une PR encore ouverte : laisser l'issue ouverte et ne pas nettoyer la branche.
+1. **Issue** : relire l'état. Si l'intégration requise est satisfaite (fusion dans la branche principale poussée en `branch`/`merge-main`, PR fusionnée en `pr`, branche poussée sans configuration) et que l'issue est encore ouverte, la fermer comme ci-dessus (`--reason completed`) puis vérifier. Une PR encore ouverte : laisser l'issue ouverte et ne pas nettoyer la branche.
 2. **Worktree** : revenir d'abord dans le dépôt principal (ne jamais supprimer le worktree courant depuis l'intérieur). Vérifier qu'il est propre, puis :
 
 ```bash
@@ -66,7 +68,7 @@ git -C "$MAIN_REPO" worktree prune
 
    Sans `--force` : un worktree avec des changements non commités ou non suivis bloque la suppression ; l'annoncer au lieu de forcer. Ne supprimer que le worktree créé pour cette issue.
 3. **Branche locale** : `git branch -d "$ISSUE_BRANCH"` (jamais `-D`). `-d` refuse une branche ni fusionnée ni poussée sur son upstream : dans ce cas, s'arrêter et le signaler.
-4. **Branche distante** : la supprimer **seulement si son contenu est intégré dans la base** (PR `MERGED` vérifiée par `gh pr view --json state,mergedAt`, ou commit final atteignable depuis la base distante après `git fetch`). En mode `branch`, la branche distante **est** la livraison : la conserver.
+4. **Branche distante** : la supprimer dès que son contenu est intégré dans la branche principale distante (fusion `branch`/`merge-main` vérifiée, ou PR `MERGED` vérifiée par `gh pr view --json state,mergedAt`). Seule la branche principale doit rester. Exception : sans `docs/agents/enokfactory.md`, rien n'a été fusionné, la branche distante est la livraison : la conserver.
 
 ```bash
 git merge-base --is-ancestor "$FINAL_SHA" "$ISSUE_REMOTE/$BASE_BRANCH" \
@@ -76,4 +78,4 @@ git merge-base --is-ancestor "$FINAL_SHA" "$ISSUE_REMOTE/$BASE_BRANCH" \
    Si GitHub l'a déjà supprimée (suppression automatique après fusion), `git fetch --prune` suffit.
 5. Ne jamais supprimer la branche de base, une branche ou un worktree n'appartenant pas à cette issue, ni le dépôt principal.
 
-Rapporter ce qui a été nettoyé, ce qui a été conservé et pourquoi (branche de livraison en mode `branch`, PR en attente, worktree sale).
+Rapporter ce qui a été nettoyé, ce qui a été conservé et pourquoi (branche non fusionnée faute de configuration, PR en attente, fusion bloquée, worktree sale).

@@ -28,9 +28,9 @@ Quand `frontend: yes`, `gii` appelle le skill `impeccable` pour toute issue éti
 
 **integration: {{INTEGRATION}}**
 
-- `branch` : chaque issue est livrée sur sa branche poussée, sans PR ni fusion.
-- `pr` : chaque issue ouvre une PR ; l'issue reste ouverte tant que la PR n'est pas fusionnée par un humain.
-- `merge-main` : après revue par un autre modèle et contrôles verts, `gii` peut fusionner dans la branche principale (sans force-push).
+- `branch` : chaque issue est développée sur sa propre branche/worktree ; après revue par un autre modèle et contrôles verts, `gii` la fusionne dans la branche principale, pousse la branche principale (sans force-push), ferme l'issue puis supprime le worktree et la branche (locale et distante). Seule la branche principale reste.
+- `pr` : chaque issue ouvre une PR ; l'issue reste ouverte tant que la PR n'est pas fusionnée par un humain. Après fusion : clôture et suppression du worktree et de la branche.
+- `merge-main` : ancien nom, traité comme `branch`.
 
 ## Labels
 
