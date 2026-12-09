@@ -10,6 +10,8 @@
   "caption_words": 3,   // mots par sous-titre ; "captions": false pour les masquer
   "grid": true,         // grille animée au sol
   "spoken": { "kubectl": "kube control" },    // prononciation, pour estimer les durées
+  "style": "cartoon",   // décors + personnages dessinés, sous-titres d'un mot, coupes franches (omis = réaliste)
+  "caption_style": "word",  // "word" (1 mot, défaut cartoon) ou "block" (3 mots en majuscules, défaut réaliste)
   "scenes": [ /* une entrée par ligne de script.txt, même ordre */ ]
 }
 ```
@@ -49,6 +51,46 @@ Chaque bloc ou élément accepte `"at"` (un mot de **cette** ligne du script, ou
 | `html` | `html` libre | up |
 
 La zone utile va de y=160 à y=1460 ; les sous-titres occupent y=1480 à 1760. Pas plus de 3 blocs par scène.
+
+## Mode cartoon
+
+Champs de scène en plus :
+
+```jsonc
+{
+  "set": "bureau",                 // bureau | nuit | serveurs | dehors | reunion | uni ; ou {"name":"serveurs","alarm":true} ; {"name":"uni","color":"#ffb347","color2":"#ff4d3d"}
+  "cam": { "zoom": [1.0, 1.12], "x": [0, -40], "y": [0, 0], "origin": "50% 60%" },  // mouvement sur toute la scène
+  "impact": true,                  // secousse à l'entrée + bruitage
+  "alarm": true                    // halo rouge qui pulse (incident)
+}
+```
+
+Tout bloc qui a `x`/`y` est posé dans le décor : `x` est le centre horizontal. `y` est le **bas** pour `char`, `bubble`, `sign` et `fire` (les pieds, la pointe de la bulle), le **centre** pour les autres. Options de placement : `size` (échelle), `rot` (degrés), `z` (ordre d'empilement). Un bloc sans `x`/`y` reste dans la colonne centrale comme en mode réaliste.
+
+| type | Champs | Défaut fx |
+|---|---|---|
+| `char` | `x`, `y` (pieds, ≈1640), `h` (taille en px, défaut 760), `hat` (`hair` `messy` `bowler` `top` `cap` `beanie` `hard` `headset` `none`), `hat_color`, `hood` (couleur de capuche), `hoodie`, `coat`, `tie`, `skin`, `glasses`, `flip`, `face`, `arms`, `anim`, `enter` (`left` `right` `drop` `pop`), `move` (`{to, at, dur}`), `states` (`[{at, face, arms, anim, shake}]`) | apparaît à `at` |
+| `bubble` | `text`/`html`, `tail` (position de la pointe en %, 50 = centre) | pop |
+| `label` | `text`/`html`, `color` : gros texte à contour noir | slam |
+| `gauge` | `label`, `from`, `to`, `max` (fond de jauge), `unit`, `hot` (seuil rouge), `dur`, `start_at` | pop |
+| `calendar` | `months` (liste de libellés, mois ou années), `step` (s par page) | pop |
+| `sign` | `text`/`html` : panneau sur poteau | pop |
+| `newspaper` | `masthead`, `date`, `html` (la une), `pic_char` (un personnage dessiné en photo) | spin |
+| `fire` | — (flammes animées) | pop |
+
+Visages (`face`) : `neutral` `smug` `happy` `angry` (tête violette + fumée) `shocked` `worried` (sueur) `sad` `cool` (lunettes noires) `think` `lol` `sleep` (zzz). Bras (`arms`) : `down` `up` `point` `hips` `cross` `type` `wave` `facepalm`. Attitudes (`anim`) : `bob` (défaut) `talk` `hop` `tremble` `none`. `shake: true` dans un état = secousse de colère.
+
+### Exemple cartoon (1 scène)
+
+```json
+{ "set": "bureau", "cam": { "zoom": [1.0, 1.1], "origin": "70% 60%" },
+  "blocks": [
+    { "type": "char", "x": 260, "y": 1650, "hat": "hair", "coat": "#3f8f7e", "face": "worried" },
+    { "type": "char", "x": 760, "y": 1640, "h": 840, "hat": "bowler", "coat": "#d9a521", "tie": "#c0392b", "flip": true, "enter": "right",
+      "arms": "hips", "states": [ { "at": "violet", "face": "angry" }, { "at": "Tu", "arms": "point", "shake": true, "anim": "talk" } ] },
+    { "type": "bubble", "x": 680, "y": 820, "text": "Tu ralentis mon appli !", "tail": 70, "at": "Tu" }
+  ] }
+```
 
 ## Exemple (2 scènes)
 

@@ -1,6 +1,51 @@
 # Style itfun : écrire et mettre en scène
 
-## Le ton
+Deux styles. **Cartoon** (défaut) : une petite histoire illustrée, racontée par un narrateur. **Réaliste** : POV de galère sur photos IA et incrustations d'interface (sections plus bas).
+
+## Style cartoon : l'astuce qui paraît absurde
+
+Modèle : les shorts « d'ingénieur » où un personnage fait exprès quelque chose de bizarre et finit par avoir raison. Exemple hors informatique : des trous laissés dans les rails, qui évitent la déformation l'été. On transpose ce schéma à une vraie astuce informatique.
+
+**Narration** : 3e personne, présent, phrases de 3 à 8 mots. Le narrateur est complice et un peu pince-sans-rire. Il y a toujours un héros (le dev) et un contradicteur (chef, collègue, concurrent) qui fait la version « évidente ».
+
+| Ligne | Rôle | Exemple (sécurité) |
+|---|---|---|
+| 1 | Le geste absurde, fait exprès | « Ce dev rend la connexion de son site plus lente. Exprès. » |
+| 2 | Comment, en termes exacts | « Chaque mot de passe passe dans bcrypt. Un quart de seconde de calcul. » |
+| 3 | Le contradicteur s'énerve (réplique en bulle) | « Son chef devient violet : « Tu ralentis mon appli ! » » |
+| 4–5 | Il fait la version évidente, et ça marche… d'abord | « Il lance son propre site. Mots de passe en MD5. Instantané. » |
+| 6 | Le temps passe, l'événement arrive | « Six mois plus tard, les deux bases fuitent. » |
+| 7–8 | Chez le contradicteur : la catastrophe, chiffrée | « Dix milliards d'essais par seconde. 90 % des comptes tombés. » |
+| 9–10 | Chez le héros : l'astuce tient, chiffrée | « Quelques milliers par seconde. Il faudrait des siècles. » |
+| 11 | La une du journal | « Le lendemain, un seul site fait la une. » |
+| 12 | Morale + teaser | « Ce quart de seconde, c'est le prix de la sécurité. Abonne-toi pour la partie deux. » |
+
+**Astuces qui marchent** (vraies, vérifiables, contre-intuitives) :
+- Sécurité : bcrypt lent exprès ; ajouter un délai après un mauvais mot de passe ; honeypot (une fausse page admin) ; le sel sur les mots de passe ; tout refuser par défaut (pare-feu).
+- Résilience : le jitter dans les retries (éviter la ruée simultanée) ; Chaos Monkey (casser sa prod exprès) ; circuit breaker ; garder des serveurs à 60 % de charge ; le canary (déployer pour 1 % des gens).
+- Données : la sauvegarde testée par restauration ; le soft delete ; la clé d'idempotence (le double clic qui débite deux fois) ; l'index ajouté avant le Black Friday.
+- Dev et IA : le feature flag ; le test qui échoue d'abord (TDD) ; le rate limiting d'une API d'IA ; limiter les droits d'un agent IA.
+
+**Mise en scène** :
+- **Personnages.** Chaque personnage garde son look toute la vidéo :
+  - le dev : `hat: hair`, veste verte ;
+  - le chef : `bowler`, veste moutarde, cravate rouge ;
+  - le hacker : `hood`, `hoodie`, visage `cool` ;
+  - les clients : `cap` ou `beanie` de couleurs vives.
+- **Expressions.** Elles changent sur le mot qui compte : `angry` (tête violette et fumée), `shocked`, `worried` (goutte de sueur), `smug`, `lol`, `sleep`, `cool`, `sad`.
+- **Décors** : `bureau` (jour), `nuit` (hacker, bug de 3 h), `serveurs` (prod ; `alarm` pour l'incident), `dehors` (le site, les clients), `reunion`, `uni` (aplat coloré pour un calendrier ou un journal).
+- **Le chiffre devient un objet** :
+  - `gauge` : millisecondes, CPU, essais par seconde ;
+  - `calendar` : le temps qui passe, mois ou années ;
+  - `label` : un gros chiffre ou un mot, contour noir ;
+  - `sign` : un panneau planté dans le décor ;
+  - `newspaper` : le journal qui tourne, pour la une ;
+  - `fire` : la prod en feu.
+- **Caméra.** Une scène toutes les 2 à 4 s. `cam.zoom` lent (1,0 → 1,12) pour respirer ; `impact` (secousse) au choc.
+- **Sous-titres** : un mot à la fois, blanc à contour noir (automatique en cartoon).
+
+
+## Style réaliste : le ton
 
 - On tutoie, phrases courtes, présent de narration. Une idée par phrase.
 - Le comique vient d'une **douleur réelle et précise** : un vrai message d'erreur, une vraie commande, un vrai process. Le vague ne fait pas rire, le détail exact si.

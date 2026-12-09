@@ -4,7 +4,7 @@
 # Entrées : voice.mp3, music.wav, video_silent.mp4, events.json (offset et durée).
 set -euo pipefail
 P="$(cd "$1" && pwd)"; OUT="${2:-final.mp4}"
-VOICE=$(ls "$P"/voice.{mp3,wav,m4a} 2>/dev/null | head -1)
+VOICE=""; for f in "$P"/voice.mp3 "$P"/voice.wav "$P"/voice.m4a; do [ -f "$f" ] && { VOICE=$f; break; }; done
 read -r OFFMS END < <(python3 -c "import json;e=json.load(open('$P/events.json'));print(int(e['offset']*1000),e['end'])")
 ffmpeg -hide_banner -loglevel error -y -i "$VOICE" -i "$P/music.wav" -filter_complex \
  "[0:a]aresample=44100,adelay=${OFFMS}|${OFFMS},highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,apad=whole_dur=${END},asplit=2[v][sc];\

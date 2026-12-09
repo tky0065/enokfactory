@@ -44,7 +44,8 @@ wj = proj / "words.json"
 if wj.exists():
     tw = json.loads(wj.read_text(encoding="utf-8"))
     # on ignore les jetons sans lettre ni chiffre (« : » ! …) renvoyés par certains moteurs
-    tw = [x for x in tw if re.search(r"[\wÀ-ÿ]", str(x.get("w", x.get("text", ""))))]
+    # balises de direction ElevenLabs ([pause], [laughs]…) ignorées aussi
+    tw = [x for x in tw if re.search(r"[\wÀ-ÿ]", str(x.get("w", x.get("text", "")))) and not re.fullmatch(r"\[.*\]", str(x.get("w", x.get("text", ""))).strip())]
     need = sum(w["k"] for w in words)  # un mot du script = autant de jetons que sa prononciation `spoken`
     if len(tw) != need:
         print(f"! words.json a {len(tw)} mots, le script en attend {need} : alignement par pauses utilisé à la place")

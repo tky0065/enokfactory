@@ -20,8 +20,9 @@ for (const sc of video.scenes) {
   m.src = path.relative(proj, webm);
 }
 const engine = fs.readFileSync(path.join(__dirname, 'engine.html'), 'utf8');
-fs.writeFileSync(path.join(proj, '.index.html'), engine.replace('<script>',
-  `<script>window.__VIDEO=${JSON.stringify(video)};window.__TL=${tl};</script>\n<script>`));
+const cartoon = fs.readFileSync(path.join(__dirname, 'cartoon.js'), 'utf8');
+fs.writeFileSync(path.join(proj, '.index.html'), engine.replace('<!--CARTOON-->',
+  () => `<script>window.__VIDEO=${JSON.stringify(video)};window.__TL=${tl};</script>\n<script>${cartoon}</script>`));
 
 (async () => {
   const b = await chromium.launch();

@@ -150,7 +150,7 @@ Il écrit `docs/agents/{issue-tracker,triage-labels,domain,enokfactory}.md` et u
 
 | Skill | Rôle |
 |---|---|
-| `itfun-video` | Short vertical drôle sur l'informatique (dev, IA, DevOps, cyber…) : script, voix off, scènes IA, sous-titres animés, musique → MP4 1080×1920. Demande Node + Playwright, Python + numpy, ffmpeg. |
+| `itfun-video` | Short vertical drôle sur l'informatique (dev, IA, DevOps, cyber…) : petite histoire en stickman cartoon (ou scènes réalistes IA), voix off, sous-titres mot à mot, musique → MP4 1080×1920. Demande Node + Playwright, Python + numpy, ffmpeg. |
 
 ## Niveaux d'autonomie
 
