@@ -51,9 +51,18 @@ Les mots du script sont ceux des sous-titres. Écrire les sigles comme on veut l
 
 Ordre de préférence. Détails, coûts et pièges : [references/providers.md](references/providers.md).
 
-1. **ElevenLabs** : `creative_list_voices` (langue `fr`, usage `social_media` ou `advertisement`) → une voix punchy → `creative_generate_speech`, modèle `eleven_v4`, `generations_count: 1`. On envoie tout le script en un appel, avec des lignes vides entre les scènes : les pauses servent à l'alignement.
-2. **Higgsfield** `generate_audio` (modèle `seed_audio`), si ElevenLabs est indisponible.
-3. Sans TTS : vidéo sans voix, sous-titres seuls. Dans ce cas, créer `voice.wav` muet de la durée voulue avec `ffmpeg -f lavfi -i anullsrc`, et fixer les temps à la main dans `words.json`.
+1. **VoiceStudio auto-hébergé**, si `~/.config/itfun-video/voicestudio.env` existe (`VOICESTUDIO_URL`, `VOICESTUDIO_KEY`). Ce choix ne coûte aucun crédit.
+   ```bash
+   python3 scripts/voicestudio.py <projet>     # en arrière-plan : lent sur CPU
+   ```
+   - Une ligne de `script.txt` donne une génération, et chaque réplique est gardée dans `voix/` : une coupure reprend là où elle s'était arrêtée.
+   - Le script produit directement `voice.mp3` et `words.json` (mots horodatés).
+   - Voix par réplique et texte prononcé : `voices.json` (`{"default": "<voice_id>", "lines": {"3": {"voice": "…", "tts": "…"}}}`).
+   - Voix disponibles : `GET /elevenlabs/v1/voices`.
+   - Détails : [references/providers.md](references/providers.md).
+2. **ElevenLabs** : `creative_list_voices` (langue `fr`, usage `social_media` ou `advertisement`) → une voix punchy → `creative_generate_speech`, modèle `eleven_v4`, `generations_count: 1`. On envoie tout le script en un appel, avec des lignes vides entre les scènes : les pauses servent à l'alignement.
+3. **Higgsfield** `generate_audio` (modèle `seed_audio`), si ElevenLabs est indisponible.
+4. Sans TTS : vidéo sans voix, sous-titres seuls. Dans ce cas, créer `voice.wav` muet de la durée voulue avec `ffmpeg -f lavfi -i anullsrc`, et fixer les temps à la main dans `words.json`.
 
 Télécharger l'URL signée **exactement** telle que renvoyée (`master_url` complet, paramètres compris). Si l'hôte est bloqué, proposer de l'autoriser dans l'environnement.
 

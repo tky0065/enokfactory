@@ -6,6 +6,7 @@ Toujours : **estimer avant de générer** (`estimate_only` / `estimate_*_cost`),
 
 | Fournisseur | Appel | Coût indicatif | Notes |
 |---|---|---|---|
+| VoiceStudio (auto-hébergé, OmniVoice) | `scripts/voicestudio.py <projet>` → `POST /elevenlabs/v1/text-to-speech/{voice_id}/with-timestamps` (JSON `text`, `language_code: "fr"`, en-tête `Authorization: Bearer <clé>`) | 0 crédit | Config dans `~/.config/itfun-video/voicestudio.env`. Renvoie `audio_base64` et l'alignement par caractère, comme ElevenLabs. Sur un serveur sans GPU, compter environ 90 × la durée de l'audio, donc plus d'une heure pour 60 s : lancer en arrière-plan. Balises : `[laughter]`, `[sigh]`, `[surprise-oh]`. Voix : `default`, ou un profil cloné (`/profiles`, référence de 20 s au maximum). |
 | ElevenLabs | `creative_list_voices` (`languages:["fr"]`, `use_cases:["social_media"]`) puis `creative_generate_speech` (`eleven_v4`, `generations_count: 1`) | ≈ 1 200 crédits / 70 s | Voix « punchy » pour Shorts. Poll `creative_get_flow_run_status`. |
 | Higgsfield | `generate_audio` (`model: "seed_audio"`, `voice_type: "preset"`, voix via `list_voices`) | voir `estimate_audio_cost` | Alternative si ElevenLabs absent. |
 
@@ -13,7 +14,7 @@ Le TTS lit le texte tel quel : remplacer dans le texte envoyé les sigles par le
 
 ## Transcription (sous-titres exacts, optionnel)
 
-La voix ElevenLabs arrive déjà avec ses mots horodatés (champ `words` de `creative_get_flow_run_status`) : les recopier dans `words.json` suffit. Sinon, ElevenLabs `creative_transcribe_audio` (`eleven_scribe_v1`, `connect_from` = nœud audio de la même flow) renvoie des mots horodatés → `words.json`. Si le service est saturé, ne pas réessayer en boucle : `align.py` sans `words.json` suffit.
+La voix VoiceStudio (`voicestudio.py` écrit `words.json`) et la voix ElevenLabs arrivent déjà avec leurs mots horodatés (champ `words` de `creative_get_flow_run_status`) : les recopier dans `words.json` suffit. Sinon, ElevenLabs `creative_transcribe_audio` (`eleven_scribe_v1`, `connect_from` = nœud audio de la même flow) renvoie des mots horodatés → `words.json`. Si le service est saturé, ne pas réessayer en boucle : `align.py` sans `words.json` suffit.
 
 ## Images photoréalistes (9:16)
 
