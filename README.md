@@ -28,7 +28,7 @@ Choisir **une** méthode par agent : plugin (se met à jour seul) **ou** fichier
 
 ### 1. EnokFactory
 
-Pour installer les sept skills avec la CLI de [skills.sh](https://www.skills.sh/docs/cli) (Node.js 22.20 ou supérieur) :
+Pour installer les huit skills avec la CLI de [skills.sh](https://www.skills.sh/docs/cli) (Node.js 22.20 ou supérieur) :
 
 ```bash
 npx skills@latest add tky0065/enokfactory --skill '*'
@@ -145,6 +145,12 @@ Il écrit `docs/agents/{issue-tracker,triage-labels,domain,enokfactory}.md` et u
 | `gii` | Implémente **une** issue de bout en bout, design `impeccable` inclus pour le frontend, revue par un modèle différent. |
 | `gii-frontier` | Implémente la frontière d'un epic **en parallèle** (un worktree par issue), intègre en série. |
 | `enok-status` | Avancement : epics, frontière, en cours, interrompu, bloqué, attente humaine, prochaine action. |
+
+**Bonus**
+
+| Skill | Rôle |
+|---|---|
+| `itfun-video` | Short vertical drôle sur l'informatique (dev, IA, DevOps, cyber…) : script, voix off, scènes IA, sous-titres animés, musique → MP4 1080×1920. Demande Node + Playwright, Python + numpy, ffmpeg. |
 
 ## Niveaux d'autonomie
 
