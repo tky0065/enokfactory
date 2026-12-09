@@ -58,12 +58,18 @@ Champs de scène en plus :
 
 ```jsonc
 {
-  "set": "bureau",                 // bureau | nuit | serveurs | dehors | reunion | uni ; ou {"name":"serveurs","alarm":true} ; {"name":"uni","color":"#ffb347","color2":"#ff4d3d"}
-  "cam": { "zoom": [1.0, 1.12], "x": [0, -40], "y": [0, 0], "origin": "50% 60%" },  // mouvement sur toute la scène
+  "set": "bureau",                 // bureau | nuit | serveurs | dehors | reunion | stade | plateau | rue | uni ; ou {"name":"serveurs","alarm":true}
+                                   // {"name":"stade","color":"#f46623","color2":"#00add8"} (couleurs des panneaux)
+                                   // {"name":"plateau","color":"#7b5cff","color2":"#ff3d81"} (écran géant, projecteurs, sol brillant)
+                                   // {"name":"rue","night":true} (rue en perspective, de jour ou de nuit)
+                                   // {"name":"uni","color":"#ffb347","color2":"#ff4d3d"} (dégradé + halo + sol en perspective)
+  "cam": { "zoom": [1.0, 1.12], "x": [0, -40], "y": [0, 0], "rot": [-2, 1], "origin": "50% 60%" },  // mouvement sur toute la scène ; rot = inclinaison en degrés
   "impact": true,                  // secousse à l'entrée + bruitage
   "alarm": true                    // halo rouge qui pulse (incident)
 }
 ```
+
+Tous les décors ont un vignettage (bords assombris) et les personnages ont un volume (reflet, ombre portée sur la tête et la veste, ombre au sol) : c'est automatique.
 
 Tout bloc qui a `x`/`y` est posé dans le décor : `x` est le centre horizontal. `y` est le **bas** pour `char`, `bubble`, `sign` et `fire` (les pieds, la pointe de la bulle), le **centre** pour les autres. Options de placement : `size` (échelle), `rot` (degrés), `z` (ordre d'empilement). Un bloc sans `x`/`y` reste dans la colonne centrale comme en mode réaliste.
 
@@ -82,13 +88,16 @@ Visages (`face`) : `neutral` `smug` `happy` `angry` (tête violette + fumée) `s
 
 ### Exemple cartoon (1 scène)
 
+Exemple de mécanique seulement : le format, les personnages et les répliques se choisissent pour chaque sujet (voir style.md).
+
 ```json
-{ "set": "bureau", "cam": { "zoom": [1.0, 1.1], "origin": "70% 60%" },
+{ "set": { "name": "plateau", "color": "#7b5cff", "color2": "#ff3d81" }, "cam": { "zoom": [1.3, 1.0], "rot": [2, 0], "origin": "50% 62%" },
   "blocks": [
-    { "type": "char", "x": 260, "y": 1650, "hat": "hair", "coat": "#3f8f7e", "face": "worried" },
-    { "type": "char", "x": 760, "y": 1640, "h": 840, "hat": "bowler", "coat": "#d9a521", "tie": "#c0392b", "flip": true, "enter": "right",
-      "arms": "hips", "states": [ { "at": "violet", "face": "angry" }, { "at": "Tu", "arms": "point", "shake": true, "anim": "talk" } ] },
-    { "type": "bubble", "x": 680, "y": 820, "text": "Tu ralentis mon appli !", "tail": 70, "at": "Tu" }
+    { "type": "char", "x": 300, "y": 1700, "h": 800, "hat": "headset", "coat": "#2c3e50", "glasses": true, "face": "happy", "z": 3,
+      "states": [ { "at": "panne", "face": "shocked", "arms": "up", "anim": "hop" } ] },
+    { "type": "char", "x": 820, "y": 1540, "h": 520, "hat": "hard", "hat_color": "#ffb020", "coat": "#4a5568", "face": "worried", "flip": true, "z": 1,
+      "enter": "right", "at": "terrain", "move": { "to": 700, "at": "panne", "dur": 0.8 } },
+    { "type": "bubble", "x": 700, "y": 1000, "text": "Le DNS ne répond plus !", "tail": 70, "at": "panne" }
   ] }
 ```
 

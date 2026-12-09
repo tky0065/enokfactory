@@ -236,9 +236,9 @@ function render(t){
   let o=1,s=1,bl=0,ty=0,tx=0;
   if(CARTOON){if(t>b){d.style.display="none";return}
    const cm=cfg.cam||{},q=cl((t-a)/Math.max(.01,b-a)),k=q*q*(3-2*q),L=(r,def)=>r?r[0]+(r[1]-r[0])*k:def;
-   s=L(cm.zoom,1+(t-a)*.012);tx=L(cm.x,0);ty=L(cm.y,0);
+   s=L(cm.zoom,1+(t-a)*.012);tx=L(cm.x,0);ty=L(cm.y,0);const rt=L(cm.rot,0);
    if(cfg.impact&&t-a<.45){const w=1-(t-a)/.45;tx+=Math.sin((t-a)*70)*26*w;ty+=Math.cos((t-a)*55)*18*w}
-   d.style.transformOrigin=cm.origin||"50% 60%";d.style.opacity=1;d.style.filter="none";d.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+   d.style.transformOrigin=cm.origin||"50% 60%";d.style.opacity=1;d.style.filter="none";d.style.transform=`translate(${tx}px,${ty}px) rotate(${rt}deg) scale(${s})`;
    if(cfg.alarm)al=Math.max(al,.55+.45*Math.sin((t-a)*7));return}
   if(i>0&&t<a+.22){const p=eo(cl((t-a)/.22));o=p;s=1.12-.12*p;bl=(1-p)*14}
   if(t>b){const p=cl((t-b)/.18);o=1-p;s=1-.08*p;bl=p*10;ty=-p*60}

@@ -2,7 +2,10 @@
 //   node render.js <dossier_projet> --preview 2.5,8,14   -> preview/sheet.png (planche contact) + erreurs console
 //   node render.js <dossier_projet>                      -> video_silent.mp4 (1080x1920, 30 i/s)
 // Nécessite : playwright (préinstallé ou npm i playwright), ffmpeg. Lit video.json et timeline.json.
-const { chromium } = require('playwright');
+// Playwright local, sinon installation globale (npm i -g playwright)
+let chromium;
+try { ({ chromium } = require('playwright')); }
+catch { const g = require('child_process').execSync('npm root -g').toString().trim(); ({ chromium } = require(require('path').join(g, 'playwright'))); }
 const fs = require('fs'), path = require('path'), { spawn, execFileSync } = require('child_process');
 
 const proj = path.resolve(process.argv[2] || '.');
@@ -25,7 +28,8 @@ fs.writeFileSync(path.join(proj, '.index.html'), engine.replace('<!--CARTOON-->'
   () => `<script>window.__VIDEO=${JSON.stringify(video)};window.__TL=${tl};</script>\n<script>${cartoon}</script>`));
 
 (async () => {
-  const b = await chromium.launch();
+  // Chromium de Playwright, sinon Google Chrome installé (macOS 13 et plus anciens : Chromium non pris en charge)
+  let b; try { b = await chromium.launch(); } catch (e) { b = await chromium.launch({ channel: 'chrome' }); }
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + path.join(proj, '.index.html'));

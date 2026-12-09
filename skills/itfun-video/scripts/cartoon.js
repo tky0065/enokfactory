@@ -67,10 +67,11 @@ function charSVG(c) {
   const faces = new Set([c.face || "neutral", ...(c.states || []).map(s => s.face).filter(Boolean)]);
   const arms = new Set([c.arms || "down", ...(c.states || []).map(s => s.arms).filter(Boolean)]);
   const hat = HATS[c.hat || "none"] ? HATS[c.hat || "none"](c.hat_color) : "";
-  let g = "";
+  let g = `<ellipse class="gshadow" cx="100" cy="410" rx="92" ry="17" fill="rgba(0,0,0,.24)"/>`;
   g += S("M84 292 L80 402", 'stroke-width="7"') + S("M116 292 L120 402", 'stroke-width="7"') +
     `<ellipse cx="72" cy="405" rx="15" ry="7" fill="${INK}"/><ellipse cx="128" cy="405" rx="15" ry="7" fill="${INK}"/>`;
   g += F("M56 232 Q52 160 100 160 Q148 160 144 232 L140 292 Q100 306 60 292Z", coat);
+  g += `<path d="M118 166 Q146 176 144 232 L140 292 Q130 297 120 299 Q128 230 118 166Z" fill="rgba(0,0,0,.16)"/><path d="M66 180 Q60 200 62 240" stroke="rgba(255,255,255,.28)" stroke-width="9" fill="none" stroke-linecap="round"/>`;
   if (c.hoodie) g += S("M86 168 L82 214 M114 168 L118 214", 'stroke-width="3"') + F("M72 250 H128 V276 H72Z", "rgba(0,0,0,.12)", 'stroke-width="3"');
   else {
     g += F("M82 162 L100 200 L118 162 Z", "#fff");
@@ -80,6 +81,7 @@ function charSVG(c) {
   for (const a of arms) g += `<g data-arms="${a}">${ARMS[a] || ARMS.down}</g>`;
   if (c.hood) g += HOOD(c.hood === true ? coat : c.hood);
   g += `<circle class="head" cx="100" cy="95" r="78" fill="${skin}" stroke="${INK}" stroke-width="5"/>`;
+  g += `<path d="M160 60 A72 72 0 0 1 64 160 A80 80 0 0 0 160 60Z" fill="rgba(0,0,0,.09)"/><ellipse cx="66" cy="52" rx="20" ry="11" fill="#fff" opacity=".7" transform="rotate(-35 66 52)"/>`;
   for (const f of faces) g += `<g data-face="${f}">${FACES[f] || FACES.neutral}</g>`;
   if (c.glasses) g += `<g fill="rgba(255,255,255,.25)" stroke="${INK}" stroke-width="4"><circle cx="75" cy="92" r="19"/><circle cx="125" cy="92" r="19"/></g>` + S("M94 90 Q100 84 106 90", 'stroke-width="4"');
   g += hat;
@@ -125,8 +127,9 @@ function charUpdate(node, c, t, t0, st) {
 // ---------- décors (1080 x 1920) ----------
 // chaque décor reçoit ses propres identifiants de dégradés : sinon le premier décor (masqué) les capte tous
 let setN = 0;
-const wrap = (inner, defs = "") => { const k = "g" + (++setN) + "_";
-  return `<svg class="set" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><defs>${defs}</defs>${inner}</svg>`
+const VIG = `<radialGradient id="vig" cx="50%" cy="46%" r="72%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>`;
+const wrap = (inner, defs = "", vig = true) => { const k = "g" + (++setN) + "_";
+  return `<svg class="set" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><defs>${defs}${VIG}</defs>${inner}${vig ? '<rect width="1080" height="1920" fill="url(#vig)"/>' : ""}</svg>`
     .replace(/id="(\w+)"/g, `id="${k}$1"`).replace(/url\(#(\w+)\)/g, `url(#${k}$1)`); };
 const lg = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const cloud = (x, y, s = 1, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${o}"><ellipse cx="0" cy="0" rx="90" ry="40"/><ellipse cx="60" cy="-25" rx="70" ry="50"/><ellipse cx="130" cy="0" rx="80" ry="38"/></g>`;
@@ -154,6 +157,29 @@ function rack(x, y, w, h, alarm, seed) {
     s += `<rect x="${x + w - 90}" y="${yy + 14}" width="60" height="14" rx="4" fill="#16202f"/>`; }
   return s;
 }
+
+// ---------- décors en perspective ----------
+const rnd = seed => { let k = seed; return () => (k = (k * 9301 + 49297) % 233280) / 233280; };
+const P = pts => pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+// façade fuyante : bord proche (xn, tn..bn) vers bord lointain (xf, tf..bf)
+function facade(xn, tn, bn, xf, tf, bf, fill, win, cols = 5, rows = 8, seed = 1) {
+  const at = (u, v) => [xn + (xf - xn) * u, (tn + (tf - tn) * u) + ((bn + (bf - bn) * u) - (tn + (tf - tn) * u)) * v];
+  let s = `<polygon points="${P([at(0, 0), at(1, 0), at(1, 1), at(0, 1)])}" fill="${fill}" stroke="${INK}" stroke-width="6"/>`; const r = rnd(seed);
+  for (let c = 0; c < cols; c++) for (let w = 0; w < rows; w++) {
+    const u1 = (c + .2) / cols, u2 = (c + .75) / cols, v1 = (w + .2) / rows, v2 = (w + .7) / rows;
+    s += `<polygon points="${P([at(u1, v1), at(u2, v1), at(u2, v2), at(u1, v2)])}" fill="${win && r() > .5 ? "#ffd66b" : "#2c3e57"}" opacity=".9"/>`;
+  }
+  return s;
+}
+function rays(vx, vy, y0, n, spread, color, w = 5) { let s = ""; for (let i = 0; i <= n; i++) { const t = i / n - .5; s += `<line x1="${vx + t * spread * .18}" y1="${y0}" x2="${vx + t * spread}" y2="1920" stroke="${color}" stroke-width="${w}"/>`; } return s; }
+function depthLines(y0, n, color) { let s = ""; for (let i = 1; i <= n; i++) { const y = y0 + (1920 - y0) * Math.pow(i / n, 2); s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="${color}" stroke-width="${2 + i}"/>`; } return s; }
+function crowd(y0, y1, rows, seed) { const r = rnd(seed), cols = ["#ff5a5a", "#ffd23f", "#4da3ff", "#3dc47e", "#ff9f40", "#b07cff", "#fff"]; let s = "";
+  for (let k = 0; k < rows; k++) { const y = y0 + (y1 - y0) * k / (rows - 1), rad = 9 + k * 2.2;
+    s += `<rect x="0" y="${y - rad * .2}" width="1080" height="${rad * 1.6}" fill="rgba(0,0,0,.18)"/>`;
+    for (let x = rad; x < 1080; x += rad * 2.3) { const xx = x + (r() - .5) * rad, c = cols[Math.floor(r() * cols.length)];
+      s += `<circle cx="${xx}" cy="${y - (r() > .8 ? rad * .6 : 0)}" r="${rad}" fill="${c}"/><rect x="${xx - rad}" y="${y + rad * .6}" width="${rad * 2}" height="${rad * 1.4}" rx="${rad * .5}" fill="${c}" opacity=".7"/>`; } }
+  return s; }
+function spot(x, top, spread, op = .09) { return `<polygon points="${x - 30},${top} ${x + 30},${top} ${x + spread},1700 ${x - spread},1700" fill="#fff" opacity="${op}"/>`; }
 const SETS = {
   bureau: o => wrap(
     `<rect width="1080" height="1240" fill="url(#w)"/>` +
@@ -194,7 +220,35 @@ const SETS = {
     S("M230 720 Q480 640 820 420", 'stroke="#e0362c" stroke-width="9"') + F("M820 420 L782 424 L806 452Z", "#e0362c", 'stroke="#e0362c"') +
     `<rect y="1250" width="1080" height="670" fill="url(#f)"/><polygon points="-40,1700 1120,1700 1120,1920 -40,1920" fill="#7b5537" stroke="${INK}" stroke-width="8"/>`,
     lg("w", "#dfe9f2", "#c6d4e2") + lg("f", "#8e9fb5", "#6b7d96")),
-  uni: o => wrap(`<rect width="1080" height="1920" fill="url(#u)"/>`, lg("u", o.color || "#ffcf5a", o.color2 || "#ff8a3d")),
+  stade: o => wrap(
+    `<rect width="1080" height="1100" fill="url(#s)"/>` + cloud(140, 210, .9, .8) + cloud(700, 150, .7, .7) +
+    [70, 1010].map(x => `<rect x="${x - 10}" y="160" width="20" height="560" fill="#3b4252"/><rect x="${x - 70}" y="110" width="140" height="70" rx="8" fill="#e8eef5" stroke="${INK}" stroke-width="6"/><ellipse cx="${x}" cy="150" rx="170" ry="110" fill="#fffbe0" opacity=".28"/>`).join("") +
+    `<polygon points="0,520 1080,520 1080,1080 0,1080" fill="#3d4658"/><polygon points="-20,500 1100,500 1080,540 0,540" fill="#2a3142" stroke="${INK}" stroke-width="6"/>` + `<g opacity=".55">${crowd(580, 1030, 8, 11)}</g><rect x="0" y="540" width="1080" height="520" fill="#1d2433" opacity=".35"/>` +
+    [0, 1, 2, 3, 4, 5].map(i => `<rect x="${i * 180}" y="1060" width="180" height="70" fill="${[o.color || "#ff2d20", "#ffffff", o.color2 || "#00add8"][i % 3]}" stroke="${INK}" stroke-width="5"/>`).join("") +
+    `<polygon points="0,1130 1080,1130 1080,1920 0,1920" fill="url(#t)"/>` + rays(540, 900, 1130, 8, 2600, "rgba(255,255,255,.85)", 6) + depthLines(1130, 7, "rgba(255,255,255,.18)") +
+    `<polygon points="0,1130 1080,1130 1080,1150 0,1150" fill="rgba(0,0,0,.25)"/>`,
+    lg("s", "#2d6cdf", "#a8d8ff") + lg("t", "#d0563b", "#9c3424")),
+  plateau: o => wrap(
+    `<rect width="1080" height="1300" fill="url(#w)"/>` + [...Array(14)].map((_, i) => `<rect x="${i * 80}" y="0" width="40" height="1300" fill="rgba(255,255,255,.025)"/>`).join("") +
+    `<ellipse cx="540" cy="520" rx="520" ry="360" fill="${o.color || "#3d7bff"}" opacity=".22"/>` +
+    `<rect x="160" y="250" width="760" height="500" rx="24" fill="url(#sc)" stroke="${INK}" stroke-width="10"/><rect x="190" y="280" width="700" height="440" rx="12" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/>` +
+    [...Array(9)].map((_, i) => `<circle cx="${140 + i * 100}" cy="860" r="9" fill="${i % 2 ? (o.color || "#3d7bff") : "#ffcf5a"}"/>`).join("") +
+    spot(180, -10, 360) + spot(900, -10, 360) + spot(540, -10, 280, .07) +
+    `<rect y="1280" width="1080" height="640" fill="url(#f)"/>` + rays(540, 1000, 1280, 12, 3400, "rgba(120,170,255,.18)", 3) + depthLines(1280, 8, "rgba(120,170,255,.14)") +
+    `<rect x="160" y="1290" width="760" height="220" rx="24" fill="url(#sc)" opacity=".18"/>` +
+    `<ellipse cx="540" cy="1560" rx="420" ry="90" fill="#fff" opacity=".07"/>`,
+    lg("w", "#0b1430", "#1b2d63") + lg("sc", o.color || "#3d7bff", o.color2 || "#ff3d81", 1, 1) + lg("f", "#1d2b5c", "#070d22")),
+  rue: o => wrap(
+    `<rect width="1080" height="1000" fill="url(#s)"/>` + cloud(380, 230, .8, .9) + (o.night ? [...Array(30)].map((_, i) => `<circle cx="${(i * 263) % 1080}" cy="${60 + (i * 151) % 600}" r="${2 + i % 3}" fill="#fff" opacity=".8"/>`).join("") : "") +
+    `<g opacity=".95">${skyline(980, o.night ? "#1c2350" : "#8fb0cc", 4, !!o.night)}</g>` +
+    `<polygon points="-600,1920 1680,1920 600,980 480,980" fill="#4b4f58"/>` +
+    `<polygon points="-600,1920 -150,1920 480,980 455,980" fill="#a7a29a"/><polygon points="1230,1920 1680,1920 625,980 600,980" fill="#a7a29a"/>` +
+    [0, 1, 2, 3, 4, 5].map(i => { const a = Math.pow(i / 6, 1.7), b = Math.pow((i + .5) / 6, 1.7), y1 = 980 + 940 * a, y2 = 980 + 940 * b, w1 = 4 + 40 * a, w2 = 4 + 40 * b;
+      return `<polygon points="${540 - w1},${y1} ${540 + w1},${y1} ${540 + w2},${y2} ${540 - w2},${y2}" fill="#f4f1e8"/>`; }).join("") +
+    facade(0, 150, 1560, 440, 760, 990, o.night ? "#5a4a6a" : "#d9a679", !!o.night, 4, 9, 3) +
+    facade(1080, 150, 1560, 640, 760, 990, o.night ? "#3f5470" : "#8fb3d1", !!o.night, 4, 9, 8),
+    o.night ? lg("s", "#0b1030", "#2a2f6a") : lg("s", "#4aa6ef", "#cdeeff")),
+  uni: o => wrap(`<rect width="1080" height="1920" fill="url(#u)"/><ellipse cx="540" cy="760" rx="620" ry="520" fill="#fff" opacity=".16"/>` + rays(540, 1100, 1350, 10, 3000, "rgba(255,255,255,.12)", 4) + depthLines(1350, 6, "rgba(255,255,255,.10)"), lg("u", o.color || "#ffcf5a", o.color2 || "#ff8a3d")),
 };
 
 // ---------- accessoires ----------

@@ -17,9 +17,9 @@ brief → script.txt → voice.mp3 → timeline.json → media/ → video.json �
 À fixer avant d'écrire, en une seule question groupée seulement si c'est ambigu (sinon prendre le défaut et le dire) :
 
 - **Style** : `cartoon` (défaut) ou `réaliste`. Détail des deux dans [references/style.md](references/style.md).
-  - Cartoon : une petite histoire explique une vraie astuce technique, avec des stickmen dessinés par le moteur. Ce style ne coûte aucun crédit d'image.
+  - Cartoon : une petite histoire, toujours dans un format différent (procès, match commenté, documentaire, flash spécial…), qui fait passer une vraie info technique, avec des stickmen dessinés par le moteur. Ce style ne coûte aucun crédit d'image.
   - Réaliste : POV et galère de dev, sur photos IA et incrustations d'interface.
-- **Sujet et angle.** Sujet fourni : en cartoon, trouver l'astuce qui paraît absurde ; en réaliste, la douleur que tout le monde reconnaît. Sujet absent : en proposer 3 tirés de [references/style.md](references/style.md).
+- **Sujet et angle.** Sujet fourni : en cartoon, choisir le format qui sert le mieux ce sujet (voir § 2) ; en réaliste, la douleur que tout le monde reconnaît. Sujet absent : en proposer 3 tirés de [references/style.md](references/style.md).
 - **But** : humour qui apprend quelque chose (défaut en cartoon), humour pur, présentation d'un outil ou d'un projet.
 - **Durée** : 45 à 75 s (défaut 60). **Langue** : français (défaut). **Format** : 9:16.
 - **Budget de crédits**, si des scènes générées sont prévues (voir § 4).
@@ -34,12 +34,12 @@ En tirer le rythme, le ton et la structure, puis adapter à l'informatique. Ne j
 
 **Une ligne = une scène = 1 à 3 phrases parlées (3 à 5 s).** 10 à 14 lignes pour 45 à 60 s, soit environ 160 mots par minute. Structure et règles d'écriture : [references/style.md](references/style.md). En bref :
 
-- **Cartoon**, l'astuce absurde, racontée à la 3e personne :
-  1. Un dev fait un truc qui paraît idiot, exprès.
-  2. Le chef ou un rival s'en moque et fait « normalement ».
-  3. La réalité frappe : la charge, la fuite, l'été.
-  4. L'astuce sauve le dev, et le journal en parle.
-  5. Morale en une phrase, puis teaser de la partie 2.
+- **Cartoon : chaque histoire est différente.** Il n'y a pas de trame par défaut.
+  1. Lire l'historique `~/.config/itfun-video/historique.md`, qui recense les vidéos déjà faites. S'il n'existe pas, le créer depuis le modèle [references/historique.md](references/historique.md).
+  2. Qualifier le sujet (annonce, comparaison, astuce, incident, concept, histoire, vie de dev), puis choisir le format qui le sert le mieux dans le tableau « Adapter chaque choix au sujet » de [references/style.md](references/style.md), parmi ceux absents des 5 dernières vidéos.
+  3. Déduire du sujet et du format tout le reste : personnages, voix narrative, décors, couleurs, accessoires, voix off, ambiance musicale et type de fin. Rien n'est repris de la vidéo précédente par habitude.
+  4. Ne reprendre aucune réplique ni formule de l'historique (« Exprès. », « Son chef devient violet », « le journal titre », « Morale : », « partie deux »…).
+  5. Annoncer dans le brief, en une ligne, le format et les choix qui en découlent.
 - **Réaliste** :
   1. Hook POV qui fait mal.
   2. Escalade : chaque ligne empire la situation.
@@ -67,7 +67,10 @@ Vérifier la sortie : chaque scène doit démarrer sur sa première phrase. Pour
 
 ## 5. Visuels
 
-**Cartoon** : rien à générer. Le moteur dessine personnages, décors et accessoires (`"style": "cartoon"` dans `video.json`). Une image IA peut servir de fond à une scène (`media`) si un fournisseur est disponible, dans le style « 3D cartoon render, warm colors, simple round-headed stick figures », sans texte.
+**Cartoon** : le moteur dessine personnages, décors en perspective et accessoires (`"style": "cartoon"` dans `video.json`), sans crédit. Pour plus de 3D :
+- **Fonds 3D générés** (si l'utilisateur accorde un budget) : 3 à 6 images 9:16 pour les temps forts, réutilisées avec des cadrages différents. Prompt : « 3D cartoon render, Pixar-like stylized <lieu du sujet : stade, plateau télé, salle serveurs, tribunal…>, empty scene with no characters, strong perspective and depth, volumetric light, warm vivid colors, vertical frame. No text, no logos. » Les poser en `media` d'une scène **sans `set`**, avec `dim` 0,1 à 0,25, et les stickmen devant. Garder une zone calme en bas du cadre pour les personnages.
+- **Sans budget** : décors en perspective du moteur (`stade`, `plateau`, `rue`, `serveurs`, `bureau`), personnages étagés en profondeur, caméra qui bouge à chaque scène. Règles dans [references/style.md](references/style.md) (« Profondeur et 3D », « Dynamisme »).
+- Avant de proposer des fonds 3D, vérifier le solde (`balance` Higgsfield, `account_get_usage` ElevenLabs) et annoncer le coût.
 
 **Réaliste** → `media/` : une image photoréaliste 9:16 par moment fort (hook, pic de l'escalade, chute) : 3 à 6 au total, réutilisées avec des cadrages différents. Prompts types et règles (sans texte lisible, sans logo ni personne réelle) : [references/style.md](references/style.md#prompts-visuels).
 
@@ -85,6 +88,7 @@ Un objet par ligne du script, dans le même ordre. Chaque bloc apparaît **sur u
   - 1 à 3 personnages (`char`), dont l'expression change sur le mot clé (`states`) ;
   - **un** accessoire qui porte l'info : `bubble`, `label`, `gauge`, `calendar`, `sign`, `newspaper` ou `fire`.
   - Garder les mêmes personnages (chapeau, couleur) d'un bout à l'autre. `impact` ou `alarm` sur le moment où tout casse.
+  - Un mouvement de caméra différent d'une scène à l'autre (`zoom`, `x`, `y`, `rot`), au moins deux événements par scène, personnages étagés en profondeur, au plus une scène `uni`.
 - **Recette réaliste par scène** :
   - un média en fond (optionnel) ;
   - **un** élément principal : titre, terminal, chat, carte, barres de CI, checklist, stats ou mème ;
@@ -103,7 +107,8 @@ Corriger avant de rendre :
 - tout mot introuvable ;
 - tout texte qui déborde ou se chevauche ;
 - tout visage caché par les sous-titres (zone y=1290–1460 en cartoon, à partir de y=1480 en réaliste) ;
-- tout contraste insuffisant.
+- tout contraste insuffisant ;
+- en cartoon : une suite de scènes plates ou figées (même décor, même cadrage, personnages immobiles alignés), ou plus d'une scène `uni`.
 
 Ensuite seulement :
 
@@ -118,7 +123,8 @@ bash scripts/build.sh <projet> <slug>.mp4
 - Extraire 6 à 8 images de la vidéo finale (`ffmpeg -ss`), les assembler côte à côte et les regarder. Contrôler aussi la durée et la présence de la piste audio (`ffprobe`).
 - Envoyer le MP4 à l'utilisateur (outil d'envoi de fichier, affichage `render`).
 - **Ne pas commiter** de vidéo ni de média dans le dépôt, sauf demande explicite.
-- Résumer : durée, voix choisie, crédits dépensés par fournisseur, générations refusées, limites (par exemple « sous-titres alignés sur les pauses »).
+- Ajouter une entrée à l'historique `~/.config/itfun-video/historique.md` : date, sujet, type de sujet, format, casting, voix narrative, voix off, couleurs, musique, décors, fin, et les répliques marquantes à ne plus réutiliser.
+- Résumer : durée, voix choisie, format d'histoire, crédits dépensés par fournisseur, générations refusées, limites (par exemple « sous-titres alignés sur les pauses »).
 
 ## Erreurs fréquentes
 
@@ -132,3 +138,6 @@ bash scripts/build.sh <projet> <slug>.mp4
 | Vidéo plate | Trop de texte, aucun média | Un élément par scène, des photos sur les temps forts |
 | Fond noir ou faux en cartoon | Décor inconnu ou `set` mal écrit | Voir `décor inconnu` dans les erreurs ; noms dans format.md |
 | Personnage invisible au début | `at` posé sur un mot tardif | Retirer `at` : il est alors là dès le début de la scène |
+| Vidéo plate en cartoon | Aplats `uni`, zoom lent partout | Décors `stade` / `plateau` / `rue`, caméra variée, personnages étagés, fonds 3D si budget |
+| `Playwright does not support chromium on mac13` | Chromium de Playwright trop récent pour macOS 13 | `render.js` se replie seul sur Google Chrome installé ; si Chrome manque aussi, l'installer |
+| `ffmpeg not found` | ffmpeg absent | Binaires statiques macOS : `https://evermeet.cx/ffmpeg/ffmpeg-<version>.zip` et `ffprobe-<version>.zip` dans `~/.local/bin` |
