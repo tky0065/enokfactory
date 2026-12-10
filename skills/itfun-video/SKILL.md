@@ -149,5 +149,5 @@ bash scripts/build.sh <projet> <slug>.mp4
 | Personnage invisible au début | `at` posé sur un mot tardif | Retirer `at` : il est alors là dès le début de la scène |
 | Vidéo plate en cartoon | Aplats `uni`, zoom lent partout | Décors `stade` / `plateau` / `rue`, caméra variée, personnages étagés, fonds 3D si budget |
 | `Playwright does not support chromium on mac13` | Chromium de Playwright trop récent pour macOS 13 | `render.js` se replie seul sur Google Chrome installé ; si Chrome manque aussi, l'installer |
-| `Cannot find module 'playwright'` | Playwright installé sous un autre Node (nvm) | `NODE_PATH=$(dirname $(which playwright 2>/dev/null || echo /usr/local/lib/node_modules/x))` ou `NODE_PATH=/usr/local/lib/node_modules node scripts/render.js …` |
+| `Cannot find module 'playwright'` | Playwright installé sous un autre Node (nvm) | Lancer avec `NODE_PATH=<dossier node_modules qui contient playwright>`, par exemple `NODE_PATH=/usr/local/lib/node_modules node scripts/render.js …` |
 | `ffmpeg not found` | ffmpeg absent | Binaires statiques macOS : `https://evermeet.cx/ffmpeg/ffmpeg-<version>.zip` et `ffprobe-<version>.zip` dans `~/.local/bin` |
