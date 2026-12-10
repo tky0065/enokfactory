@@ -44,7 +44,7 @@ def words_from_alignment(al):
 def generate(url, key, voice, text, dest_json):
     body = json.dumps({"text": text, "language_code": "fr"})
     t = time.time()
-    r = subprocess.run(["curl", "-sS", "-m", "3600", "-o", str(dest_json), "-w", "%{http_code}",
+    r = subprocess.run(["curl", "-sS", "-m", "3600", "--keepalive-time", "30", "-o", str(dest_json), "-w", "%{http_code}",
                         "-H", f"Authorization: Bearer {key}", "-H", "Content-Type: application/json",
                         f"{url}/elevenlabs/v1/text-to-speech/{voice}/with-timestamps", "-d", body],
                        capture_output=True, text=True)
@@ -89,6 +89,9 @@ def main():
         al = json.loads(j.read_text())
         al = al.get("alignment") or al.get("normalized_alignment")
         for w in words_from_alignment(al):
+            if re.fullmatch(r"\[[^\]]*\][.,!?…]*", w["w"]):  # balise [sigh], [laughter]…
+                continue
+            w["w"] = re.sub(r"\[[^\]]*\]", "", w["w"])
             if re.search(r"[^\W\d_]|\d", w["w"]):
                 words.append({"w": w["w"], "s": round(w["s"] + off, 3), "e": round(w["e"] + off, 3)})
         inputs += ["-i", str(m)]
