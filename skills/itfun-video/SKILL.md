@@ -1,7 +1,7 @@
 ---
 name: itfun-video
 description: >-
-  Produit une courte vidéo verticale (Shorts, Reels, TikTok, 30 à 90 s) drôle et rythmée sur l'informatique : dev, IA, DevOps, cybersécurité, cloud, data, vie de dev. Deux styles : cartoon (petite histoire racontée avec des personnages stickman, décors, bulles, journal, calendrier, jauges, sous-titres d'un mot) ou réaliste (scènes photo générées par IA et incrustations d'interface). Voix off, musique et bruitages inclus. À utiliser quand l'utilisateur demande une vidéo, un short, un reel, un TikTok, une vidéo humoristique ou de présentation sur un sujet tech, un outil ou un projet logiciel, ou veut « une vidéo dans ce style » à partir de références de Shorts.
+  Produit une vidéo verticale drôle (Shorts, Reels, TikTok, 1 min à 1 min 30) sur l'informatique : dev, IA, DevOps, cybersécurité, cloud, data, vie de dev. Trois styles : sketch (défaut : sketch dialogué entre personnages cartoon 2D illustrés, vraies voix qui se répondent, montage hyperframes), cartoon (histoire racontée avec des stickmen du moteur) ou réaliste (scènes photo générées par IA et incrustations d'interface). Voix off, musique et bruitages inclus. À utiliser quand l'utilisateur demande une vidéo, un short, un reel, un TikTok, une vidéo humoristique ou de présentation sur un sujet tech, un outil ou un projet logiciel, ou veut « une vidéo dans ce style » à partir de références de Shorts.
 ---
 
 # ITFUN-VIDEO — Shorts tech drôles et pros
@@ -12,16 +12,21 @@ Une vidéo = un dossier projet hors du dépôt (`$SCRATCH/itfun/<slug>/`). Les s
 brief → script.txt → voice.mp3 → timeline.json → media/ → video.json → preview → video_silent.mp4 → music.wav → final.mp4
 ```
 
+Le style **sketch** (défaut) suit son propre pipeline, décrit entièrement dans [references/sketch.md](references/sketch.md) : le lire et le suivre à la place des § 2 à 7 ci-dessous, qui ne concernent que les styles cartoon et réaliste. Le brief (§ 1) et la livraison (§ 8) restent communs.
+
 ## 1. Brief
 
 À fixer avant d'écrire, en une seule question groupée seulement si c'est ambigu (sinon prendre le défaut et le dire) :
 
-- **Style** : `cartoon` (défaut) ou `réaliste`. Détail des deux dans [references/style.md](references/style.md).
+- **Style** : `sketch` (défaut), `cartoon` ou `réaliste`.
+  - Sketch : un sketch dialogué entre 2 à 4 personnages illustrés en cartoon 2D expressif, avec une voix ElevenLabs par personnage, des silences comiques et un gag visuel, monté et rendu en local avec hyperframes. Images et bruitages coûtent des crédits ElevenLabs (environ 9 000 à 11 000 pour 75 s) : annoncer l'estimation et obtenir l'accord avant de générer. Détail : [references/sketch.md](references/sketch.md).
   - Cartoon : une petite histoire, toujours dans un format différent (procès, match commenté, documentaire, flash spécial…), qui fait passer une vraie info technique, avec des stickmen dessinés par le moteur. Ce style ne coûte aucun crédit d'image.
   - Réaliste : POV et galère de dev, sur photos IA et incrustations d'interface.
-- **Sujet et angle.** Sujet fourni : en cartoon, choisir le format qui sert le mieux ce sujet (voir § 2) ; en réaliste, la douleur que tout le monde reconnaît. Sujet absent : en proposer 3 tirés de [references/style.md](references/style.md).
-- **But** : humour qui apprend quelque chose (défaut en cartoon), humour pur, présentation d'un outil ou d'un projet.
-- **Durée** : 45 à 75 s (défaut 60). **Langue** : français (défaut). **Format** : 9:16.
+  - Détail des styles cartoon et réaliste : [references/style.md](references/style.md).
+- **Sujet** : une situation drôle que tout le monde reconnaît. **Pas besoin d'une histoire vraie** : l'humour pur est le défaut. Si l'utilisateur veut une histoire vraie, chercher les faits sur le web, les vérifier sur une source fiable et finir sur un carton « Histoire vraie » qui cite la source.
+- **Angle.** Sujet fourni : en cartoon, choisir le format qui sert le mieux ce sujet (voir § 2) ; en réaliste, la douleur que tout le monde reconnaît. Sujet absent : en proposer 3 tirés de [references/style.md](references/style.md).
+- **But** : humour pur (défaut), humour qui apprend quelque chose, présentation d'un outil ou d'un projet.
+- **Durée** : 60 à 90 s (défaut 75). **Langue** : français (défaut). **Format** : 9:16.
 - **Budget de crédits**, si des scènes générées sont prévues (voir § 4).
 
 Si l'utilisateur donne des Shorts de référence, les regarder avant d'écrire.
@@ -32,7 +37,7 @@ En tirer le rythme, le ton et la structure, puis adapter à l'informatique. Ne j
 
 ## 2. Script → `script.txt`
 
-**Une ligne = une scène = 1 à 3 phrases parlées (3 à 5 s).** 10 à 14 lignes pour 45 à 60 s, soit environ 160 mots par minute. Structure et règles d'écriture : [references/style.md](references/style.md). En bref :
+**Une ligne = une scène = 1 à 3 phrases parlées (3 à 5 s).** 16 à 24 lignes pour 60 à 90 s, soit environ 160 mots par minute. Structure et règles d'écriture : [references/style.md](references/style.md). En bref :
 
 - **Cartoon : chaque histoire est différente.** Il n'y a pas de trame par défaut.
   1. Lire l'historique `~/.config/itfun-video/historique.md`, qui recense les vidéos déjà faites. S'il n'existe pas, le créer depuis le modèle [references/historique.md](references/historique.md).

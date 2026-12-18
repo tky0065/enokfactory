@@ -1,6 +1,6 @@
 # Style itfun : écrire et mettre en scène
 
-Deux styles. **Cartoon** (défaut) : une petite histoire illustrée, racontée par un narrateur. **Réaliste** : POV de galère sur photos IA et incrustations d'interface (sections plus bas).
+Le style par défaut est le **sketch** dialogué illustré ([sketch.md](sketch.md)). Ce fichier couvre les deux autres. **Cartoon** : une petite histoire illustrée, racontée par un narrateur. **Réaliste** : POV de galère sur photos IA et incrustations d'interface (sections plus bas).
 
 ## Style cartoon : une histoire différente à chaque vidéo
 
@@ -18,7 +18,7 @@ Une vidéo cartoon raconte une petite histoire illustrée. **Aucune trame n'est 
 
 ### Catalogue de formats
 
-Chaque format tient en 10 à 14 lignes. La structure est indicative : l'adapter au sujet.
+Chaque format tient en 16 à 24 lignes (60 à 90 s). Ces formats servent aussi de point de départ à un sketch. La structure est indicative : l'adapter au sujet.
 
 | Format | Voix | Structure | Décors et accessoires utiles |
 |---|---|---|---|
